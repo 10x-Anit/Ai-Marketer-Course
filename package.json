@@ -1,0 +1,44 @@
+{
+  "name": "ai-marketer",
+  "version": "1.0.0",
+  "description": "End-to-end AI Native Growth Consultant for Claude Code — an autonomous marketing agency, the Openanalyst anti-AI-slop design skill, and a product/data/ML/engineering/writing teammate set, wired to your Handle MCP. An Openanalyst project.",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "plugin",
+    "marketing",
+    "growth",
+    "ai-marketer",
+    "design",
+    "anti-ai-slop",
+    "typography",
+    "oklch",
+    "mcp",
+    "openanalyst",
+    "10x"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "author": {
+    "name": "Openanalyst",
+    "url": "https://useopenanalyst.com"
+  },
+  "files": [
+    "skills",
+    ".claude",
+    ".claude-plugin"
+  ],
+  "skill": {
+    "entry": "skills/openanalyst/SKILL.md",
+    "references": "skills/openanalyst/references",
+    "harnesses": [
+      "claude-code",
+      "cursor",
+      "codex"
+    ]
+  },
+  "scripts": {
+    "serve": "python3 -m http.server --directory site 4173",
+    "connect-handle": "node scripts/connect-handle.mjs"
+  }
+}

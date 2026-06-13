@@ -1,0 +1,32 @@
+{
+  "name": "ai-marketer",
+  "description": "End-to-end AI Native Growth Consultant for Claude Code. Bundles the 10x autonomous marketing agency (orchestrator + 40+ specialist & platform agents, campaign templates, research, visualizer), the Openanalyst anti-AI-slop design skill (landing pages, audits, redesigns), and the Vibe teammate set (PM, data, ML, engineering, writing). Connects to your Handle MCP for end-to-end publishing and deployment.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Openanalyst",
+    "email": "tools@openanalyst.com",
+    "url": "https://useopenanalyst.com"
+  },
+  "homepage": "https://useopenanalyst.com",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "growth",
+    "ai-marketer",
+    "growth-consultant",
+    "seo",
+    "content",
+    "social",
+    "paid-ads",
+    "design",
+    "landing-pages",
+    "anti-ai-slop",
+    "orchestrator",
+    "mcp",
+    "openanalyst",
+    "10x"
+  ],
+  "skills": ["./.claude/skills", "./skills"],
+  "agents": "./.claude/agents",
+  "commands": "./.claude/commands"
+}

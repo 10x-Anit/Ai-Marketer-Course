@@ -1,0 +1,127 @@
+# AI Marketer — an AI Native Growth Consultant for Claude Code
+
+**A Claude Code plugin that owns growth end-to-end:** strategy → research → creative → content → channels → design → publishing → measurement. It fuses three engines and connects to *your* live tools through a **Handle MCP**, so it doesn't just draft — it ships.
+
+An Openanalyst project. MIT licensed.
+
+---
+
+## What's inside
+
+| Engine | What it does | Skills / agents |
+| --- | --- | --- |
+| **Marketing agency** | An autonomous CMO orchestrator that spawns 40+ specialist and platform agents — SEO, content, copy, social, email, paid ads, brand, funnel/CRO, outreach, community, research, analytics, and 13 platform-research agents. Campaign templates, a visualizer, and a JSONL knowledge base. | `10x-orchestrator`, `10x-campaigns`, `10x-research`, `10x-visualizer`, `10x-setup` |
+| **Openanalyst design** | The anti-AI-slop design skill — builds landing pages, audits, redesigns, and extracts design DNA from a screenshot or URL. Twenty themes, twenty-one macrostructures, a 57-gate slop test. | `openanalyst` |
+| **Vibe teammate** | Product management, data analysis, ML engineering, software engineering, and long-form writing. | `pm`, `data-analyst`, `vibe-data-analyst`, `developer`, `ml-engineer`, `writer`, `analyse` |
+| **Handle MCP** | *Your* live tools behind one remote MCP — publishing, deployment, reviews, analytics, CRM, whatever your handle exposes. Authenticated with a PATv1. | the `handle` MCP server |
+
+The **`ai-marketer`** skill is the front door. It connects your Handle MCP, discovers its tools, then routes each request to the right engine and closes the loop with real publish/deploy actions.
+
+---
+
+## Install (Claude Code plugin)
+
+From this directory:
+
+```bash
+# 1. Add this folder as a plugin marketplace
+/plugin marketplace add ./
+
+# 2. Install the plugin
+/plugin install ai-marketer@openanalyst
+```
+
+That's it — **no local backend to stand up.** No Docker, no database, no extra installs. The plugin is the intelligence layer; your live data and tools come from the Handle MCP (next section). Research uses Claude's built-in web tools; visuals are rendered as Mermaid diagrams.
+
+---
+
+## Connect your Handle MCP
+
+This is what makes it *end-to-end* instead of advisory. Your Handle MCP exposes your real tools (publish, deploy, data) behind one URL, authenticated with a personal access token.
+
+```
+/connect-handle
+```
+
+You'll be asked for two things:
+
+1. **Handle MCP URL** — e.g. `https://reviews.mcp.10x.in`
+2. **PATv1 token** — your personal access token (kept secret; stored only in the git-ignored `.mcp.json`)
+
+Under the hood this writes a remote HTTP MCP server into `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "handle": {
+      "type": "http",
+      "url": "https://reviews.mcp.10x.in",
+      "headers": { "Authorization": "Bearer <your-PATv1>" }
+    }
+  }
+}
+```
+
+Restart Claude Code so the server loads, then say **"discover my handle tools"** — the AI Marketer enumerates everything your handle can do and maps it to live capabilities (publish / deploy / read / notify). No tool is ever assumed; only what your handle actually exposes is used.
+
+> Your PATv1 grants your permissions. It lives only in the git-ignored `.mcp.json` — never in chat, deliverables, or memory.
+
+---
+
+## Use it
+
+Just describe the outcome:
+
+```
+/ai-marketer Launch my new pricing page and announce it
+```
+
+A typical end-to-end run:
+
+1. Confirm the Handle MCP is connected and discover its tools.
+2. **Openanalyst** designs and builds the pricing page (brand-aware, anti-slop).
+3. The handle's **deploy** tool ships it live; the URL is captured.
+4. The **orchestrator** spawns `copywriter` + `social-media-manager` for the announcement.
+5. The handle's **publish/schedule** tools post it to your real channels.
+6. `data-analyst` pulls live metrics back through the handle and reports.
+
+Or reach for a single engine directly: `/campaign`, `/seo`, `/content`, `/social`, `/ads`, `/funnel`, `/brand`, `/research`, `/strategy` (marketing); `/pm`, `/data`, `/dev`, `/ml`, `/write`, `/analyse` (teammate); or ask the agent for a UI to trigger **Openanalyst**. Run `/setup` once to configure business type, focus areas, database, and tracking.
+
+Deliverables land in `output/`. Live actions go through the `handle` MCP. The agent always tells you what was produced versus what went live.
+
+---
+
+## The Openanalyst design engine
+
+Openanalyst picks a macrostructure for the brief, dresses it in one of twenty themes, runs fifty-seven slop-test gates plus a pre-emit self-critique, and refuses the on-distribution defaults every LLM was trained into. Two pages for two briefs feel like different sites, not colour-swaps of the same template.
+
+| Verb | What it does |
+| --- | --- |
+| *(default)* | Build new UI. Picks a macrostructure, applies the rule-set, runs the slop test before handing back. |
+| `openanalyst audit <target>` | Score existing code against the anti-patterns. Punch list, no edits. |
+| `openanalyst redesign <target>` | Keep copy + IA + brand, rebuild the visual structure with a different fingerprint. |
+| `openanalyst study <screenshot \| URL>` | Extract the **DNA** from a design you admire: macrostructure, type-pairing, colour anchor. |
+
+The rule-set lives in [`skills/openanalyst/SKILL.md`](skills/openanalyst/SKILL.md) and [`skills/openanalyst/references/`](skills/openanalyst/references/). Worked examples in [`docs/recipes.md`](docs/recipes.md) and [`docs/study-examples.md`](docs/study-examples.md). Browse the demo site under [`site/`](site/) (`npm run serve`).
+
+---
+
+## Layout
+
+```
+.claude-plugin/         plugin.json + marketplace.json (the plugin manifest)
+.claude/skills/         ai-marketer, 10x-*, analyse, data-analyst, developer, ml-engineer, writer
+.claude/agents/         40+ marketing specialists + Vibe teammates
+.claude/commands/       slash commands (marketing + teammate + /ai-marketer + /connect-handle)
+skills/openanalyst/     the Openanalyst design skill (SKILL.md + references)
+scripts/                connect-handle + lightweight teammate helpers
+knowledge/ resources/   marketing intelligence (templates, tactics, brand kit) + file fallback
+site/ docs/             Openanalyst demo site and design docs
+.mcp.json               your Handle MCP connection (git-ignored — holds your PAT)
+```
+
+---
+
+## Licence
+
+MIT. Use it, fork it, ship it.

@@ -1,0 +1,24 @@
+{
+  "name": "openanalyst",
+  "owner": {
+    "name": "Openanalyst",
+    "email": "tools@openanalyst.com",
+    "url": "https://useopenanalyst.com"
+  },
+  "description": "Openanalyst marketplace — the AI Native Growth Consultant plugin: an end-to-end AI Marketer that fuses an autonomous marketing agency, the Openanalyst design skill, and a product/data/ML teammate set, wired to your Handle MCP.",
+  "plugins": [
+    {
+      "name": "ai-marketer",
+      "source": "./",
+      "description": "End-to-end AI Native Growth Consultant — autonomous marketing agency + Openanalyst design + Vibe teammate set + Handle MCP integration.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Openanalyst"
+      },
+      "homepage": "https://useopenanalyst.com",
+      "license": "MIT",
+      "keywords": ["marketing", "growth", "design", "mcp", "openanalyst"],
+      "category": "productivity"
+    }
+  ]
+}
