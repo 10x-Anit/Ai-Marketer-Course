@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════════════
+  PORTFOLIO TEMPLATE 02 · FREELANCER / CONSULTANT  ·  theme: Aurora (dark)
+  SELF-CONTAINED: all HTML, CSS and JS are in this one file. No dependencies.
+  Filled with sample data (persona "Devan Rao") + public images. To make it
+  yours: find-and-replace the sample name, copy, links and images.
+  Recolour by editing the :root values in <style>.
+  ═══════════════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Devan Rao — Growth &amp; AI Consultant</title>
+<meta name="description" content="I help founders turn AI from a buzzword into a growth engine." />
+<style>
+/* Openanalyst · genre: atmospheric · macrostructure: Marquee Hero · theme: Aurora
+ * nav: N9 edge-aligned · footer: Ft2 inline single-line · self-contained build
+ * pre-emit critique: P5 H5 E5 S5 R5 V5 */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
+
+:root{
+  --space-3xs:.25rem;--space-2xs:.5rem;--space-xs:.75rem;--space-sm:1rem;--space-md:1.5rem;--space-lg:2.5rem;--space-xl:4rem;--space-2xl:6rem;
+  --text-xs:.78rem;--text-sm:.875rem;--text-base:1rem;--text-md:1.125rem;--text-lg:1.375rem;--text-xl:1.75rem;
+  --lh-tight:1.05;--lh-snug:1.2;--lh-normal:1.55;--lh-relaxed:1.7;
+  --radius-card:12px;--radius-pill:999px;--radius-input:10px;--rule-card:1px;
+  --ease-out:cubic-bezier(.22,.61,.36,1);--ease-in:cubic-bezier(.55,0,.68,.19);--ease-in-out:cubic-bezier(.65,0,.35,1);
+  --dur-fast:140ms;--dur-mid:320ms;--dur-reveal:900ms;--measure:62ch;--container:72rem;
+  /* THEME — Aurora. Edit these to recolour the whole page. */
+  --color-paper:oklch(11% .025 200);--color-paper-2:oklch(15% .028 200);--color-paper-3:oklch(18% .030 200);
+  --color-rule:oklch(28% .022 200);--color-rule-2:oklch(40% .024 200);--color-muted:oklch(64% .018 200);
+  --color-neutral:oklch(80% .014 200);--color-ink-2:oklch(88% .012 200);--color-ink:oklch(98% .010 200);
+  --color-accent:oklch(76% .16 200);--color-accent-2:oklch(68% .15 175);--color-on-accent:oklch(12% .025 200);--color-focus:oklch(84% .14 200);
+  --bloom-1:oklch(74% .17 200 / .20);--bloom-2:oklch(66% .15 175 / .16);
+  --font-display:"Geist","Inter",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --font-label:"Geist Mono",ui-monospace,monospace;--display-weight:600;
+  --text-display:clamp(3rem,6.5vw + 1rem,6rem);--text-display-s:clamp(2rem,3vw + 1rem,3.5rem);
+  --tracking-display:-0.035em;--tracking-label:.12em;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-paper);color:var(--color-ink-2);font-family:var(--font-body);font-size:var(--text-base);line-height:var(--lh-normal);font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100dvh}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:var(--display-weight);font-style:normal;line-height:var(--lh-tight);letter-spacing:var(--tracking-display);overflow-wrap:anywhere;min-width:0;margin:0}
+p{margin:0}
+::selection{background:var(--color-accent);color:var(--color-on-accent)}
+.atmos{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(46rem 38rem at 78% -8%,var(--bloom-1),transparent 60%),radial-gradient(40rem 34rem at 8% 108%,var(--bloom-2),transparent 62%)}
+.wrap{width:min(100% - 2.5rem,var(--container));margin-inline:auto}
+.eyebrow{font-family:var(--font-label);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-muted);margin:0}
+.btn{display:inline-flex;align-items:center;gap:var(--space-2xs);padding:.72rem 1.35rem;font-family:var(--font-body);font-size:var(--text-sm);font-weight:600;line-height:1;white-space:nowrap;letter-spacing:.01em;border:1px solid transparent;border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-on-accent);text-decoration:none;cursor:pointer;transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-mid) var(--ease-out),background var(--dur-fast) var(--ease-out)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px -12px var(--color-accent)}
+.btn:active{transform:translateY(0)}
+.btn--ghost{background:transparent;color:var(--color-ink);border-color:var(--color-rule-2)}
+.btn--ghost:hover{background:var(--color-paper-2);box-shadow:none}
+.chip{display:inline-flex;align-items:center;gap:.4rem;padding:.34rem .7rem;font-family:var(--font-label);font-size:var(--text-xs);letter-spacing:.02em;color:var(--color-ink-2);border:1px solid var(--color-rule);border-radius:var(--radius-pill);background:color-mix(in oklch,var(--color-paper-2) 70%,transparent)}
+.card{background:var(--color-paper-2);border:var(--rule-card) solid var(--color-rule);border-radius:var(--radius-card);padding:var(--space-md);transition:transform var(--dur-mid) var(--ease-out),box-shadow var(--dur-mid) var(--ease-out),border-color var(--dur-mid) var(--ease-out)}
+.card:hover{transform:translateY(-3px);border-color:var(--color-rule-2);box-shadow:0 24px 60px -32px oklch(0% 0 0 / .6)}
+a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;border-radius:var(--radius-input)}
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.in{opacity:1;transform:none;transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}.reveal{opacity:1;transform:none}}
+
+/* ── PAGE ─────────────────────────────────────────────────────────── */
+.nav{position:absolute;top:0;left:0;right:0;z-index:50;padding:var(--space-md) 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md)}
+.nav__brand{font-weight:600;font-family:var(--font-display);font-size:var(--text-md);color:var(--color-ink);text-decoration:none;letter-spacing:-0.01em}
+.nav__brand span{color:var(--color-accent)}
+.nav__actions{display:flex;align-items:center;gap:var(--space-md)}
+.nav__actions > a:not(.btn){font-size:var(--text-sm);font-weight:500;color:var(--color-ink-2);text-decoration:none;white-space:nowrap}
+.nav__actions > a:not(.btn):hover{color:var(--color-ink)}
+@media (max-width:600px){.nav__avail{display:none}}
+
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:7rem 0 var(--space-2xl)}
+.hero__avail{display:inline-flex;align-items:center;gap:.5rem;align-self:flex-start}
+.hero__dot{width:8px;height:8px;border-radius:999px;background:var(--color-accent-2);box-shadow:0 0 0 4px color-mix(in oklch,var(--color-accent-2) 25%,transparent)}
+.hero h1{margin-top:var(--space-md);font-size:clamp(2.75rem,8vw + .5rem,7rem);line-height:.98;color:var(--color-ink);letter-spacing:var(--tracking-display)}
+.hero h1 b{color:var(--color-accent);font-weight:inherit}
+.hero__sub{margin-top:var(--space-lg);max-width:56ch;font-size:var(--text-lg);color:var(--color-ink-2);font-weight:400}
+.hero__cta{margin-top:var(--space-lg);display:flex;gap:var(--space-2xs);flex-wrap:wrap}
+.hero__scroll{margin-top:var(--space-xl);font-family:var(--font-label);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-muted)}
+
+.logos{border-top:1px solid var(--color-rule);border-bottom:1px solid var(--color-rule);padding-block:var(--space-lg)}
+.logos__label{font-family:var(--font-label);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-muted);text-align:center;margin-bottom:var(--space-md)}
+.logos__row{display:flex;flex-wrap:wrap;gap:var(--space-lg);justify-content:center;align-items:center}
+.logos__row span{font-family:var(--font-display);font-weight:600;font-size:var(--text-lg);color:var(--color-neutral);opacity:.75;letter-spacing:-0.01em}
+
+.section{padding-block:var(--space-2xl)}
+.section__head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-md);flex-wrap:wrap;margin-bottom:var(--space-lg)}
+.section__head h2{font-size:var(--text-display-s);color:var(--color-ink)}
+.section__head .eyebrow{align-self:center}
+
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-md)}
+@media (max-width:800px){.services{grid-template-columns:1fr}}
+.svc h3{font-size:var(--text-lg);color:var(--color-ink)}
+.svc__num{font-family:var(--font-label);color:var(--color-accent);font-size:var(--text-sm)}
+.svc p{margin-top:var(--space-2xs);color:var(--color-neutral);font-size:var(--text-sm)}
+.svc ul{list-style:none;padding:0;margin:var(--space-md) 0 0;display:grid;gap:var(--space-2xs)}
+.svc li{font-size:var(--text-sm);color:var(--color-ink-2);display:flex;gap:var(--space-2xs)}
+.svc li::before{content:"+";color:var(--color-accent)}
+.svc__price{margin-top:var(--space-md);font-family:var(--font-label);font-size:var(--text-xs);color:var(--color-muted)}
+
+.work{border-top:1px solid var(--color-rule)}
+.work__row{display:grid;grid-template-columns:2.2rem 1.4fr 1fr auto;gap:var(--space-md);align-items:center;padding:var(--space-md) 0;border-bottom:1px solid var(--color-rule);text-decoration:none;color:inherit;transition:background var(--dur-fast) var(--ease-out)}
+.work__row:hover{background:color-mix(in oklch,var(--color-paper-2) 60%,transparent)}
+.work__row:hover .work__title{color:var(--color-accent)}
+.work__idx{font-family:var(--font-label);font-size:var(--text-xs);color:var(--color-muted)}
+.work__title{font-family:var(--font-display);font-weight:600;font-size:var(--text-md);color:var(--color-ink);transition:color var(--dur-fast) var(--ease-out)}
+.work__meta{font-size:var(--text-sm);color:var(--color-neutral)}
+.work__arrow{color:var(--color-muted)}
+@media (max-width:680px){.work__row{grid-template-columns:1.6rem 1fr auto}.work__meta{display:none}}
+
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md)}
+@media (max-width:760px){.quotes{grid-template-columns:1fr}}
+.quote-card p{font-size:var(--text-md);color:var(--color-ink);line-height:var(--lh-snug)}
+.quote-card footer{margin-top:var(--space-md);display:flex;align-items:center;gap:var(--space-sm)}
+.quote-card img{width:40px;height:40px;border-radius:999px;object-fit:cover}
+.quote-card cite{font-style:normal;font-size:var(--text-sm);color:var(--color-neutral)}
+.quote-card cite b{display:block;color:var(--color-ink);font-weight:500}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-md)}
+@media (max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.steps{grid-template-columns:1fr}}
+.step{padding-top:var(--space-md);border-top:2px solid var(--color-accent)}
+.step__n{font-family:var(--font-label);font-size:var(--text-xs);color:var(--color-accent);letter-spacing:var(--tracking-label)}
+.step h4{margin-top:var(--space-2xs);font-size:var(--text-md);color:var(--color-ink)}
+.step p{margin-top:var(--space-2xs);color:var(--color-neutral);font-size:var(--text-sm)}
+
+.cta-band{text-align:center;padding:var(--space-2xl) 0;border-top:1px solid var(--color-rule)}
+.cta-band h2{font-size:var(--text-display-s);color:var(--color-ink);max-width:20ch;margin-inline:auto}
+.cta-band p{margin:var(--space-sm) auto var(--space-lg);max-width:46ch;color:var(--color-neutral)}
+
+.footer{border-top:1px solid var(--color-rule);padding-block:var(--space-lg)}
+.footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);flex-wrap:wrap}
+.footer a{color:var(--color-ink-2);text-decoration:none;font-size:var(--text-sm);white-space:nowrap}
+.footer a:hover{color:var(--color-accent)}
+.footer__set{display:flex;gap:var(--space-md);flex-wrap:wrap}
+.footer__meta{font-family:var(--font-label);font-size:var(--text-xs);color:var(--color-muted)}
+</style>
+</head>
+<body>
+<div class="atmos" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="nav__brand" href="#top">Devan Rao<span>.</span></a>
+    <div class="nav__actions">
+      <a class="nav__avail" href="#services">Services</a>
+      <a class="nav__avail" href="#work">Work</a>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero wrap">
+    <span class="hero__avail chip"><span class="hero__dot"></span>Open for 2 projects · Aug 2026</span>
+    <h1>I help founders<br /><b>ship</b> AI that grows revenue.</h1>
+    <p class="hero__sub">Growth &amp; AI consultant for early-stage SaaS. I plug AI into your funnel — automations, agents, and content systems — so it actually moves the metrics, not just the demo.</p>
+    <div class="hero__cta">
+      <a class="btn" href="#book">Book a 20-min call</a>
+      <a class="btn btn--ghost" href="#work">See selected work</a>
+    </div>
+    <p class="hero__scroll">Scroll — what I do ↓</p>
+  </section>
+
+  <section class="logos">
+    <div class="wrap">
+      <p class="logos__label">Worked with teams at</p>
+      <div class="logos__row">
+        <span>Northwind</span><span>Loop&amp;Co</span><span>Tildemark</span><span>Provue</span><span>Kettle</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="services">
+    <div class="section__head reveal">
+      <p class="eyebrow">Services</p>
+      <h2>What you can hire me for</h2>
+    </div>
+    <div class="services">
+      <article class="card svc reveal">
+        <span class="svc__num">01</span>
+        <h3>AI Growth Audit</h3>
+        <p>A two-week teardown of your funnel with a prioritised list of AI plays that pay back fastest.</p>
+        <ul><li>Funnel + data review</li><li>Opportunity map</li><li>90-day action plan</li></ul>
+        <p class="svc__price">From $2,500 · 2 weeks</p>
+      </article>
+      <article class="card svc reveal">
+        <span class="svc__num">02</span>
+        <h3>Automation Build</h3>
+        <p>I design and ship the automations and agents — lead routing, onboarding, reporting — end to end.</p>
+        <ul><li>Workflow design</li><li>Build &amp; integration</li><li>Handover + docs</li></ul>
+        <p class="svc__price">Project-based</p>
+      </article>
+      <article class="card svc reveal">
+        <span class="svc__num">03</span>
+        <h3>Fractional Growth</h3>
+        <p>Embedded with your team a few days a month to run experiments and keep the AI roadmap moving.</p>
+        <ul><li>Weekly experiments</li><li>Async + standups</li><li>Monthly review</li></ul>
+        <p class="svc__price">Monthly retainer</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="work">
+    <div class="section__head reveal">
+      <p class="eyebrow">Selected work</p>
+      <h2>Recent engagements</h2>
+    </div>
+    <div class="work reveal">
+      <a class="work__row" href="#"><span class="work__idx">01</span><span class="work__title">Cut onboarding drop-off by automating setup</span><span class="work__meta">B2B SaaS · 18 people</span><span class="work__arrow" aria-hidden="true">↗</span></a>
+      <a class="work__row" href="#"><span class="work__idx">02</span><span class="work__title">Built a content engine that ships 3 posts a week</span><span class="work__meta">DTC brand</span><span class="work__arrow" aria-hidden="true">↗</span></a>
+      <a class="work__row" href="#"><span class="work__idx">03</span><span class="work__title">Lead-scoring agent feeding the sales pipeline</span><span class="work__meta">Fintech · seed</span><span class="work__arrow" aria-hidden="true">↗</span></a>
+      <a class="work__row" href="#"><span class="work__idx">04</span><span class="work__title">Support triage bot deflecting routine tickets</span><span class="work__meta">Marketplace</span><span class="work__arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section__head reveal">
+      <p class="eyebrow">What clients say</p>
+      <h2>In their words</h2>
+    </div>
+    <div class="quotes">
+      <blockquote class="card quote-card reveal">
+        <p>“Devan found three automation wins in week one that we'd been talking about for a year. Two weeks later they were live.”</p>
+        <footer><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&q=80" alt="" onerror="this.style.display='none'" /><cite><b>Arman Q.</b>Founder, Northwind</cite></footer>
+      </blockquote>
+      <blockquote class="card quote-card reveal">
+        <p>“Finally someone who treats AI as a means to a number, not a toy. Our onboarding completion jumped and stayed up.”</p>
+        <footer><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&q=80" alt="" onerror="this.style.display='none'" /><cite><b>Priya N.</b>Head of Growth, Loop&amp;Co</cite></footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section wrap" id="process">
+    <div class="section__head reveal">
+      <p class="eyebrow">How I work</p>
+      <h2>A simple, four-step process</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="step__n">Step 01</span><h4>Map</h4><p>We find where AI actually moves your metric — not where it's trendy.</p></div>
+      <div class="step reveal"><span class="step__n">Step 02</span><h4>Prioritise</h4><p>Rank plays by payback. Smallest thing that proves the biggest point first.</p></div>
+      <div class="step reveal"><span class="step__n">Step 03</span><h4>Build</h4><p>I ship the automation or agent, integrated into your real stack.</p></div>
+      <div class="step reveal"><span class="step__n">Step 04</span><h4>Hand over</h4><p>Docs, a loom, and a roadmap so your team can run it without me.</p></div>
+    </div>
+  </section>
+
+  <section class="cta-band wrap" id="book">
+    <h2 class="reveal">Let's find your fastest AI win.</h2>
+    <p class="reveal">A free 20-minute call. If I can't see an obvious play for you, I'll tell you that too.</p>
+    <a class="btn reveal" href="#">Book a call</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__meta">© 2026 Devan Rao — Growth &amp; AI Consulting</p>
+    <div class="footer__set">
+      <a href="mailto:hello@example.com">Email</a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://twitter.com/" target="_blank" rel="noopener">Twitter / X</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.14 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

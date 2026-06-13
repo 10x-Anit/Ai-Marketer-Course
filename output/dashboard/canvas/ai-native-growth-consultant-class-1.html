@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class 1 · AI Native Growth Consultant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* 10x Design Studio · pre-emit critique: P5 H5 E5 S5 R5 V5 */
+/* 10x Design Studio · genre: editorial · macrostructure: Long Document · theme: Newsprint · enrichment: none · nav: N6 · footer: Ft1 */
+
+:root {
+  --font-display: "Newsreader", ui-serif, Georgia, serif;
+  --font-body: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-paper: oklch(96% 0.01 85);
+  --color-paper-2: oklch(93% 0.012 85);
+  --color-rule: oklch(82% 0.01 85);
+  --color-neutral: oklch(56% 0.008 85);
+  --color-muted: oklch(40% 0.008 80);
+  --color-ink: oklch(18% 0.01 80);
+  --color-accent: oklch(45% 0.15 260);
+  --color-focus: oklch(55% 0.18 260);
+
+  --text-xs: 0.64rem;
+  --text-sm: 0.8rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5625rem;
+  --text-xl: 1.9531rem;
+  --text-2xl: 2.4414rem;
+  --text-display: clamp(2.25rem, 4vw + 1rem, 4.5rem);
+
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 200;
+
+  --rule-hair: 1px;
+  --measure: 62ch;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { overflow-x: clip; font-size: 100%; }
+body { overflow-x: clip; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-base); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+/* ── N6: Newspaper masthead ── */
+.nav-mast { display: grid; gap: var(--space-2xs); padding: var(--space-lg) clamp(1rem, 4vw, 2rem) 0; text-align: center; }
+.mast-line { font-family: var(--font-body); font-variant: small-caps; letter-spacing: 0.08em; font-size: var(--text-xs); color: var(--color-muted); }
+.mast-name { font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 2.75rem); letter-spacing: -0.01em; line-height: 0.95; font-weight: 600; }
+.mast-name a { text-decoration: none; color: var(--color-ink); }
+.mast-nav ul { display: inline-flex; gap: var(--space-lg); list-style: none; padding: 0; margin: var(--space-2xs) 0 0; }
+.mast-nav a { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-muted); text-decoration: none; letter-spacing: 0.03em; transition: color 150ms ease; }
+.mast-nav a:hover { color: var(--color-ink); }
+.mast-rule.double { border: 0; border-top: var(--rule-hair) solid var(--color-rule); border-bottom: var(--rule-hair) solid var(--color-rule); height: 4px; margin: var(--space-sm) 0 0; }
+
+/* ── Article body ── */
+article.prose { max-width: var(--measure); margin: 0 auto; padding: var(--space-2xl) clamp(1rem, 4vw, 2rem) var(--space-3xl); }
+
+.lede { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.35; color: var(--color-ink); margin-bottom: var(--space-xl); }
+.lede em { font-style: italic; }
+
+p { margin-bottom: var(--space-md); }
+p + p { text-indent: 1.5em; }
+
+/* ── S4: Inline section heads ── */
+.head-inline { display: block; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; line-height: 1.35; color: var(--color-ink); margin: var(--space-xl) 0 var(--space-md); font-variant: normal; font-style: normal; letter-spacing: -0.01em; }
+.head-inline + p { text-indent: 0; }
+
+/* ── F4: Step sequence ── */
+ol.steps { list-style: none; padding: 0; margin: var(--space-lg) 0 var(--space-xl); }
+ol.steps + p { text-indent: 0; }
+ol.steps li { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--space-sm) var(--space-md); padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+ol.steps li:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.stage { font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-accent); padding-top: var(--space-3xs); font-weight: 500; }
+.stage-title { font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; line-height: 1.3; font-style: normal; }
+.stage-desc { grid-column: 2; font-size: var(--text-base); color: var(--color-ink); margin: 0; text-indent: 0; }
+
+/* ── Client profile list ── */
+.client-list { list-style: none; padding: 0; margin: var(--space-lg) 0 var(--space-xl); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-md); }
+.client-list + p { text-indent: 0; }
+.client-list li { padding: var(--space-md); border: var(--rule-hair) solid var(--color-rule); }
+.client-list .client-label { font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; display: block; margin-bottom: var(--space-2xs); font-style: normal; }
+.client-list .client-detail { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* ── Checklist ── */
+ul.checklist { list-style: none; padding: 0; margin: var(--space-lg) 0 var(--space-xl); }
+ul.checklist + p { text-indent: 0; }
+ul.checklist li { padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); display: flex; align-items: baseline; gap: var(--space-sm); }
+ul.checklist li:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+ul.checklist .check-mark { font-family: var(--font-outlier); color: var(--color-accent); font-size: var(--text-sm); flex-shrink: 0; }
+
+/* ── Audit rows ── */
+.audit-list { list-style: none; padding: 0; margin: var(--space-lg) 0 var(--space-xl); }
+.audit-list + p { text-indent: 0; }
+.audit-list li { display: flex; justify-content: space-between; align-items: baseline; padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); gap: var(--space-sm); }
+.audit-list li:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.audit-list .audit-label { color: var(--color-ink); }
+.audit-list .audit-val { font-family: var(--font-outlier); font-weight: 500; white-space: nowrap; }
+.audit-val.no { color: var(--color-muted); }
+.audit-val.yes { color: var(--color-accent); }
+
+/* ── C3: Typographic link ── */
+.cta-link { display: inline; color: var(--color-accent); text-decoration: none; border-bottom: 1px solid var(--color-accent); padding-bottom: 1px; transition: border-color 150ms ease, color 150ms ease; font-weight: 500; white-space: nowrap; }
+.cta-link:hover { border-bottom-width: 2px; }
+
+/* ── Blockquote ── */
+blockquote { margin: var(--space-xl) 0; padding-left: var(--space-lg); border-left: 2px solid var(--color-rule); font-family: var(--font-display); font-size: var(--text-md); line-height: 1.4; color: var(--color-muted); font-style: italic; }
+blockquote + p { text-indent: 0; }
+
+/* ── Ornament divider ── */
+.ornament { text-align: center; margin: var(--space-xl) 0; color: var(--color-rule); font-size: var(--text-sm); letter-spacing: 0.2em; }
+
+/* ── Close section ── */
+.section-close { margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+
+/* ── Ft1: Mast-headed footer ── */
+.foot-mast { max-width: var(--measure); margin: 0 auto; padding: var(--space-2xl) clamp(1rem, 4vw, 2rem) var(--space-xl); border-top: 2px solid var(--color-rule); text-align: center; }
+.foot-mast .wordmark { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.01em; margin-bottom: var(--space-2xs); }
+.foot-tagline { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-sm); }
+.foot-links { font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-neutral); display: flex; justify-content: center; gap: var(--space-md); list-style: none; padding: 0; }
+.foot-links a { color: var(--color-neutral); text-decoration: none; }
+.foot-links a:hover { color: var(--color-accent); }
+
+/* ── Responsive ── */
+@media (min-width: 40rem) {
+  article.prose { padding-top: var(--space-3xl); }
+}
+@media (min-width: 60rem) {
+  article.prose { padding-top: var(--space-3xl); }
+  .lede { font-size: var(--text-2xl); }
+}
+@media (max-width: 40rem) {
+  .mast-nav ul { gap: var(--space-md); }
+  .lede { font-size: var(--text-lg); }
+  .client-list { grid-template-columns: 1fr; }
+  ol.steps li { grid-template-columns: 2.5rem 1fr; }
+  .audit-list li { flex-direction: column; gap: var(--space-3xs); }
+}
+</style>
+</head>
+<body>
+
+<header class="nav-mast">
+  <p class="mast-line">Class 1 &middot; June 2026 &middot; AI Native Growth Consultant</p>
+  <h1 class="mast-name"><a href="/">Growth Consultant</a></h1>
+  <nav class="mast-nav" aria-label="Primary">
+    <ul>
+      <li><a href="#competencies">Competencies</a></li>
+      <li><a href="#profiles">Clients</a></li>
+      <li><a href="#audit">Audit</a></li>
+      <li><a href="#enroll">Enroll</a></li>
+    </ul>
+  </nav>
+  <hr class="mast-rule double" aria-hidden="true">
+</header>
+
+<article class="prose">
+
+<p class="lede">A practice, not a course. Class 1 of the AI Native Growth Consultant is for people who want to sell growth work&nbsp;&mdash;&nbsp;not talk about it. You leave with a framework, an audit template, a pricing model, and a client pipeline. Everything here is drawn from work done for startups, SaaS companies, and D2C brands between 2022 and 2026.</p>
+
+<span class="head-inline" id="competencies">1. Core competencies you must own</span>
+
+<p>Six things. Not eighteen. The consultant who can name six competencies and prove each one beats the consultant who lists forty buzzwords. The difference: when a client asks &ldquo;can you fix our conversion rate,&rdquo; you know which competency to reach for&nbsp;&mdash;&nbsp;and which three you skip.</p>
+
+<ol class="steps">
+  <li>
+    <span class="stage">1.0</span>
+    <span class="stage-title">Data-driven decisions.</span>
+    <p class="stage-desc">Measure traffic, conversions, CAC, LTV, retention. Every recommendation cites a number. Every number has a source. A gut feeling presented as strategy is the fastest way to lose the retainer.</p>
+  </li>
+  <li>
+    <span class="stage">2.0</span>
+    <span class="stage-title">Problem diagnosis.</span>
+    <p class="stage-desc">Audit the funnel. Find the bottleneck. Rank fixes by impact, not by ease. Not every problem needs a solution&nbsp;&mdash;&nbsp;the skill is knowing which three to ignore.</p>
+  </li>
+  <li>
+    <span class="stage">3.0</span>
+    <span class="stage-title">Creative and technical balance.</span>
+    <p class="stage-desc">Positioning, messaging, channel mix on one side. Tracking, automation, testing on the other. A consultant who can only do one is a specialist. Charge like a generalist.</p>
+  </li>
+  <li>
+    <span class="stage">4.0</span>
+    <span class="stage-title">Systems and scalability.</span>
+    <p class="stage-desc">Build repeatable playbooks. What works for Client A should take half the time for Client B. Document everything. If the process lives in your head, it isn&rsquo;t a business.</p>
+  </li>
+  <li>
+    <span class="stage">5.0</span>
+    <span class="stage-title">A growth framework.</span>
+    <p class="stage-desc">Own one. AARRR, North Star, Jobs-to-be-Done&nbsp;&mdash;&nbsp;pick the one that fits your niche and use it across every client. Pattern recognition beats improvisation every time.</p>
+  </li>
+  <li>
+    <span class="stage">6.0</span>
+    <span class="stage-title">AI integration.</span>
+    <p class="stage-desc">Use AI for content generation, A/B testing logic, customer research synthesis, automation scripts, and data analysis. Show it as a tool in your workflow, not a gimmick in your pitch. The client hires you for judgment; AI is the calculator.</p>
+  </li>
+</ol>
+
+<span class="head-inline">2. Positioning and messaging</span>
+
+<p>Generalists struggle. Specialists command premiums. Pick a niche&nbsp;&mdash;&nbsp;e-commerce, SaaS, D2C, B2B, creator economy&nbsp;&mdash;&nbsp;and own it. Lead with results: &ldquo;I grew revenue 40% in six months&rdquo; lands harder than &ldquo;I&rsquo;m a growth consultant.&rdquo; Be specific about your offer: &ldquo;Fix paid ad ROI&rdquo; is clearer than &ldquo;grow your business.&rdquo; Show your process. Clients want to know you have a playbook, not that you&rsquo;ll improvise. And price for value, not time&nbsp;&mdash;&nbsp;move away from hourly rates toward retainers, project-based, or performance-linked pricing.</p>
+
+<span class="head-inline" id="profiles">3. Six client profiles that pay</span>
+
+<ul class="client-list">
+  <li>
+    <span class="client-label">Pre-PMF startups</span>
+    <span class="client-detail">Seed to Series A. Need repeatable growth levers. Budget: $3k&ndash;$15k/mo. High impact, rapid iteration.</span>
+  </li>
+  <li>
+    <span class="client-label">High-margin e-commerce</span>
+    <span class="client-detail">$1M&ndash;$10M ARR. Improve ROAS, reduce CAC, scale profitably. Budget: $5k&ndash;$25k/mo.</span>
+  </li>
+  <li>
+    <span class="client-label">SaaS and apps</span>
+    <span class="client-detail">$100k&ndash;$5M MRR. Fix onboarding, reduce churn, increase ACV. Budget: $8k&ndash;$30k/mo.</span>
+  </li>
+  <li>
+    <span class="client-label">Creators and influencers</span>
+    <span class="client-detail">100k&ndash;1M followers seeking monetization. Diversify revenue, optimize sponsorships. Budget: $2k&ndash;$10k/mo.</span>
+  </li>
+  <li>
+    <span class="client-label">B2B sales teams</span>
+    <span class="client-detail">Established, seeking optimization. Better leads, shorter cycle, higher close rate. Budget: $10k&ndash;$50k/mo.</span>
+  </li>
+  <li>
+    <span class="client-label">Agencies and service providers</span>
+    <span class="client-detail">$500k&ndash;$5M ARR. Qualified leads, higher pricing, productization. Budget: $5k&ndash;$20k/mo.</span>
+  </li>
+</ul>
+
+<span class="head-inline">4. Your operating checklist</span>
+
+<ul class="checklist">
+  <li><span class="check-mark">&sect;</span> Build 2&ndash;3 public case studies with before/after metrics. Even unpaid work counts&nbsp;&mdash;&nbsp;show the before and after.</li>
+  <li><span class="check-mark">&sect;</span> Create a repeatable audit template in Google Sheets, Notion, or a report format. Diagnosis should take under an hour.</li>
+  <li><span class="check-mark">&sect;</span> Document your growth framework so prospects understand what they&rsquo;re paying for before they sign.</li>
+  <li><span class="check-mark">&sect;</span> Decide on pricing: retainer, project, or hybrid. Start at $3k&ndash;$8k/mo minimum; raise as demand increases.</li>
+  <li><span class="check-mark">&sect;</span> Ship a one-page offer site. Niche, results, contact method. Nothing else.</li>
+  <li><span class="check-mark">&sect;</span> Network and build referrals. Eighty percent of freelance growth work comes from introductions. Build in public; help others; ask for intros.</li>
+  <li><span class="check-mark">&sect;</span> Assemble your tool stack: Google Analytics, Mixpanel or Amplitude, CRM, email platform, A/B testing tool.</li>
+  <li><span class="check-mark">&sect;</span> Stay current on AI, paid ads platforms, email trends, and industry shifts. Stale consultants lose retainers.</li>
+</ul>
+
+<span class="head-inline" id="audit">5. Quick audit: are you ready to sell?</span>
+
+<ul class="audit-list">
+  <li><span class="audit-label">Do you have 2+ case studies with metrics?</span><span class="audit-val no">No &mdash; build them</span></li>
+  <li><span class="audit-label">Can you explain your framework in 2 minutes?</span><span class="audit-val no">No &mdash; document it</span></li>
+  <li><span class="audit-label">Do you have a clear niche and ideal client?</span><span class="audit-val no">No &mdash; pick one</span></li>
+  <li><span class="audit-label">Can you audit a funnel and spot the top 3 fixes in under an hour?</span><span class="audit-val yes">Yes &mdash; you&rsquo;re ready</span></li>
+  <li><span class="audit-label">Do you have a documented pricing model?</span><span class="audit-val no">No &mdash; define it</span></li>
+</ul>
+
+<div class="ornament" aria-hidden="true">&lowast; &nbsp; &lowast; &nbsp; &lowast;</div>
+
+<blockquote>
+  &ldquo;The consultant who can name six competencies and prove each one beats the consultant who lists forty buzzwords.&rdquo;
+</blockquote>
+
+<div class="section-close" id="enroll">
+  <span class="head-inline">6. What comes next</span>
+  <p>Pick your niche from the six profiles above. Build a one-page audit template specific to that niche. Document one case study showing your process and results. Set up your offer page and begin networking in your chosen vertical. Once positioning is solid, we identify target companies and build an outreach strategy.</p>
+  <p>Class 1 covers all of this in four sessions. You leave with a framework, a template, a pricing model, and the first draft of your client pipeline. <a class="cta-link" href="#enroll">Enroll in Class 1 &rarr;</a></p>
+</div>
+
+</article>
+
+<footer class="foot-mast">
+  <p class="wordmark">AI Native Growth Consultant</p>
+  <p class="foot-tagline">Class 1 &middot; Four sessions &middot; A practice, not a course</p>
+  <ul class="foot-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="#competencies">Competencies</a></li>
+    <li><a href="#profiles">Clients</a></li>
+    <li><a href="#enroll">Enroll</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>

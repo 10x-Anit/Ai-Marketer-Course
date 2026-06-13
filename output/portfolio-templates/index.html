@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- Gallery / picker for the four portfolio templates. Self-contained. Open this first. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portfolio templates — pick one</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap");
+:root{
+  --space-2xs:.5rem;--space-3xs:.25rem;--space-sm:1rem;--space-md:1.5rem;--space-lg:2.5rem;--space-xl:4rem;--space-2xl:6rem;
+  --text-xs:.78rem;--text-sm:.875rem;--text-base:1rem;--text-md:1.125rem;--text-lg:1.375rem;
+  --radius-card:16px;--radius-pill:999px;--container:72rem;
+  --ease-out:cubic-bezier(.22,.61,.36,1);--dur-mid:320ms;
+  --color-paper:oklch(15% .022 250);--color-paper-2:oklch(20% .024 250);--color-paper-3:oklch(25% .026 250);
+  --color-rule:oklch(33% .024 245);--color-muted:oklch(66% .018 240);--color-neutral:oklch(80% .014 235);
+  --color-ink-2:oklch(88% .010 230);--color-ink:oklch(97% .008 230);--color-accent:oklch(74% .15 220);
+  --font-display:"Geist",ui-sans-serif,sans-serif;--font-body:"Geist",ui-sans-serif,system-ui,sans-serif;--font-label:"Geist Mono",ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-paper);color:var(--color-ink-2);font-family:var(--font-body);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--font-display);font-weight:600;letter-spacing:-0.025em;line-height:1.05;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.atmos{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(48rem 40rem at 80% -10%,oklch(72% .16 220 / .16),transparent 60%),radial-gradient(42rem 36rem at 5% 110%,oklch(70% .15 280 / .12),transparent 62%)}
+.wrap{width:min(100% - 2.5rem,var(--container));margin-inline:auto}
+.eyebrow{font-family:var(--font-label);font-size:var(--text-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--color-muted);margin:0}
+.chip{display:inline-flex;padding:.34rem .7rem;font-family:var(--font-label);font-size:var(--text-xs);color:var(--color-ink-2);border:1px solid var(--color-rule);border-radius:var(--radius-pill);background:color-mix(in oklch,var(--color-paper-2) 70%,transparent)}
+.hd{padding:var(--space-2xl) 0 var(--space-xl)}
+.hd h1{font-size:clamp(2.5rem,5vw + 1rem,4.5rem);max-width:18ch;color:var(--color-ink)}
+.hd p{margin-top:var(--space-md);max-width:54ch;color:var(--color-neutral)}
+.hd code{font-family:var(--font-label);color:var(--color-ink-2)}
+.hd__meta{margin-top:var(--space-md);font-family:var(--font-label);font-size:var(--text-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--color-muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md);padding-bottom:var(--space-2xl)}
+@media (max-width:720px){.cards{grid-template-columns:1fr}}
+.tcard{display:block;text-decoration:none;color:inherit}
+.tcard__preview{aspect-ratio:16 / 10;border-radius:var(--radius-card);border:1px solid var(--color-rule);position:relative;overflow:hidden;transition:transform var(--dur-mid) var(--ease-out),box-shadow var(--dur-mid) var(--ease-out);display:grid;place-items:center}
+.tcard:hover .tcard__preview{transform:translateY(-4px);box-shadow:0 30px 70px -34px oklch(0% 0 0 / .7)}
+.tcard__label{font-family:var(--font-label);font-size:var(--text-xs);letter-spacing:.16em;text-transform:uppercase;padding:.4rem .8rem;border-radius:var(--radius-pill);border:1px solid currentColor}
+.t1{background:radial-gradient(120% 120% at 80% 0%,oklch(72% .16 220 / .5),transparent 55%),oklch(15% .022 250);color:oklch(88% .06 220)}
+.t2{background:radial-gradient(120% 120% at 20% 100%,oklch(66% .15 175 / .5),transparent 55%),oklch(11% .025 200);color:oklch(88% .06 200)}
+.t3{background:radial-gradient(120% 120% at 50% 0%,oklch(76% .17 50 / .4),transparent 55%),oklch(13% .014 265);color:oklch(88% .08 50)}
+.t3 .tcard__label{font-family:"Instrument Serif",serif;letter-spacing:0;font-size:var(--text-lg);text-transform:none}
+.t4{background:radial-gradient(120% 120% at 20% 10%,oklch(56% .13 35 / .4),transparent 50%),oklch(97% .010 72);color:oklch(30% .02 40)}
+.tcard__cap{padding:var(--space-sm) var(--space-3xs) 0}
+.tcard__cap h2{font-size:var(--text-lg);color:var(--color-ink)}
+.tcard__cap p{margin:var(--space-3xs) 0 0;color:var(--color-neutral);font-size:var(--text-sm)}
+.tcard__tags{margin-top:var(--space-2xs);display:flex;gap:.4rem;flex-wrap:wrap}
+.foot{border-top:1px solid var(--color-rule);padding-block:var(--space-lg);color:var(--color-muted);font-size:var(--text-sm)}
+.foot code{font-family:var(--font-label);color:var(--color-neutral)}
+</style>
+</head>
+<body>
+<div class="atmos" aria-hidden="true"></div>
+<header class="hd wrap">
+  <p class="eyebrow">Atmospheric portfolio kit · 4 templates</p>
+  <h1>Pick a shape. Swap the words. Ship.</h1>
+  <p>Four dark-canvas portfolio templates — one per goal. Each is a <strong>single self-contained HTML file</strong> (HTML + CSS + JS inline, no shared files). Filled with sample data and live images so each looks finished the moment you open it. Recolour by editing the <code>:root</code> values at the top of each file.</p>
+  <p class="hd__meta">Open a card → replace the sample text + images → done.</p>
+</header>
+
+<main class="wrap">
+  <div class="cards">
+    <a class="tcard" href="01-showcase-midnight.html">
+      <div class="tcard__preview t1"><span class="tcard__label">01 · Skills showcase</span></div>
+      <div class="tcard__cap">
+        <h2>Skills showcase</h2>
+        <p>Prove capability across tracks. Stat strip, program cards, projects, proof, journey. Theme: Midnight.</p>
+        <div class="tcard__tags"><span class="chip">Learner / practitioner</span><span class="chip">Stat-Led</span></div>
+      </div>
+    </a>
+    <a class="tcard" href="02-consultant-aurora.html">
+      <div class="tcard__preview t2"><span class="tcard__label">02 · Consultant</span></div>
+      <div class="tcard__cap">
+        <h2>Freelancer / consultant</h2>
+        <p>Pitch services, drive one action: book a call. Marquee hero, services, work, testimonials, process. Theme: Aurora.</p>
+        <div class="tcard__tags"><span class="chip">Services</span><span class="chip">Marquee Hero</span></div>
+      </div>
+    </a>
+    <a class="tcard" href="03-resume-lumen.html">
+      <div class="tcard__preview t3"><span class="tcard__label">Résumé</span></div>
+      <div class="tcard__cap">
+        <h2>Résumé / job-seeker</h2>
+        <p>Land a role. Serif masthead, experience, projects, skills, education, ⌘K jump, download CV. Theme: Lumen.</p>
+        <div class="tcard__tags"><span class="chip">Hiring</span><span class="chip">Long Document</span></div>
+      </div>
+    </a>
+    <a class="tcard" href="04-studio-bloom.html">
+      <div class="tcard__preview t4"><span class="tcard__label">04 · Studio</span></div>
+      <div class="tcard__cap">
+        <h2>Creative studio</h2>
+        <p>Work-as-the-product. Filterable project grid, services, about, statement close. Light theme: Bloom.</p>
+        <div class="tcard__tags"><span class="chip">Designer / studio</span><span class="chip">Portfolio Grid</span></div>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="foot wrap">
+  Read <code>README.md</code> for the personalise guide. Each template is standalone — copy one file and it works on its own. Built with the Openanalyst design skill.
+</footer>
+</body>
+</html>

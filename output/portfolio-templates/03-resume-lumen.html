@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════════════
+  PORTFOLIO TEMPLATE 03 · RESUME / JOB-SEEKER  ·  theme: Lumen Night Foundry
+  SELF-CONTAINED: all HTML, CSS and JS are in this one file. No dependencies.
+  Display face is Instrument Serif (roman). Filled with sample data (persona
+  "Aarav Mehta") + public images. To make it yours: find-and-replace the
+  sample name, summary, roles, skills and links. Recolour via :root in <style>.
+  ═══════════════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aarav Mehta — Product Designer</title>
+<meta name="description" content="Product designer focused on calm, usable interfaces for complex tools." />
+<style>
+/* Openanalyst · genre: atmospheric · macrostructure: Long Document · theme: Lumen (Night Foundry)
+ * nav: N4 command-pill · footer: Ft1 mast-headed · self-contained build
+ * pre-emit critique: P5 H5 E5 S5 R5 V5 */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root{
+  --space-3xs:.25rem;--space-2xs:.5rem;--space-xs:.75rem;--space-sm:1rem;--space-md:1.5rem;--space-lg:2.5rem;--space-xl:4rem;--space-2xl:6rem;
+  --text-xs:.78rem;--text-sm:.875rem;--text-base:1rem;--text-md:1.125rem;--text-lg:1.375rem;--text-xl:1.75rem;
+  --lh-tight:1.02;--lh-snug:1.2;--lh-normal:1.55;--lh-relaxed:1.7;
+  --radius-card:10px;--radius-pill:999px;--radius-input:8px;--rule-card:1px;
+  --ease-out:cubic-bezier(.22,.61,.36,1);--ease-in:cubic-bezier(.55,0,.68,.19);--ease-in-out:cubic-bezier(.65,0,.35,1);
+  --dur-fast:140ms;--dur-mid:320ms;--dur-reveal:900ms;--measure:60ch;--container:72rem;
+  /* THEME — Lumen Night Foundry. Edit these to recolour the whole page. */
+  --color-paper:oklch(13% .014 265);--color-paper-2:oklch(17% .016 265);--color-paper-3:oklch(22% .018 263);
+  --color-rule:oklch(30% .018 265);--color-rule-2:oklch(42% .020 263);--color-muted:oklch(64% .016 263);
+  --color-neutral:oklch(78% .014 263);--color-ink-2:oklch(88% .010 262);--color-ink:oklch(98% .006 262);
+  --color-accent:oklch(78% .16 55);--color-accent-2:oklch(68% .16 18);--color-on-accent:oklch(14% .014 265);--color-focus:oklch(84% .14 55);
+  --bloom-1:oklch(76% .17 50 / .16);--bloom-2:oklch(68% .16 18 / .10);
+  --font-display:"Instrument Serif",ui-serif,Georgia,serif;
+  --font-body:"Geist","Inter",ui-sans-serif,system-ui,sans-serif;
+  --font-label:"JetBrains Mono",ui-monospace,monospace;--display-weight:400;
+  --text-display:clamp(3rem,6.5vw + .75rem,6.25rem);--text-display-s:clamp(2.25rem,3.75vw + 1rem,3.5rem);
+  --tracking-display:-0.025em;--tracking-label:.16em;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-paper);color:var(--color-ink-2);font-family:var(--font-body);font-size:var(--text-base);line-height:var(--lh-normal);font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100dvh}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:var(--display-weight);font-style:normal;line-height:var(--lh-tight);letter-spacing:var(--tracking-display);overflow-wrap:anywhere;min-width:0;margin:0}
+p{margin:0}
+::selection{background:var(--color-accent);color:var(--color-on-accent)}
+.atmos{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(46rem 38rem at 78% -8%,var(--bloom-1),transparent 60%),radial-gradient(40rem 34rem at 8% 108%,var(--bloom-2),transparent 62%)}
+.eyebrow{font-family:var(--font-label);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-muted);margin:0}
+.btn{display:inline-flex;align-items:center;gap:var(--space-2xs);padding:.72rem 1.35rem;font-family:var(--font-body);font-size:var(--text-sm);font-weight:600;line-height:1;white-space:nowrap;letter-spacing:.01em;border:1px solid transparent;border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-on-accent);text-decoration:none;cursor:pointer;transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-mid) var(--ease-out),background var(--dur-fast) var(--ease-out)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px -12px var(--color-accent)}
+.btn:active{transform:translateY(0)}
+.btn--ghost{background:transparent;color:var(--color-ink);border-color:var(--color-rule-2)}
+.btn--ghost:hover{background:var(--color-paper-2);box-shadow:none}
+a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;border-radius:var(--radius-input)}
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.in{opacity:1;transform:none;transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}.reveal{opacity:1;transform:none}}
+
+.doc{width:min(100% - 2.5rem,56rem);margin-inline:auto}
+
+.nav{position:fixed;top:var(--space-md);right:var(--space-md);z-index:50;display:flex;gap:var(--space-2xs)}
+.cmdk{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .9rem;font-family:var(--font-label);font-size:var(--text-xs);letter-spacing:.04em;color:var(--color-ink-2);background:color-mix(in oklch,var(--color-paper-2) 90%,transparent);border:1px solid var(--color-rule-2);border-radius:var(--radius-pill);backdrop-filter:blur(14px);cursor:pointer;transition:color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.cmdk:hover{color:var(--color-ink);border-color:var(--color-accent)}
+.cmdk kbd{font-family:var(--font-label);font-size:.7rem;padding:.1rem .35rem;border:1px solid var(--color-rule-2);border-radius:5px;color:var(--color-muted)}
+@media (max-width:520px){.nav .btn{display:none}}
+
+.palette{position:fixed;inset:0;z-index:100;display:none;place-items:start center;padding-top:14vh;background:oklch(0% 0 0 / .5);backdrop-filter:blur(3px)}
+.palette.open{display:grid}
+.palette__panel{width:min(100% - 2rem,32rem);background:var(--color-paper-2);border:1px solid var(--color-rule-2);border-radius:var(--radius-card);overflow:hidden;box-shadow:0 40px 90px -40px oklch(0% 0 0 / .8)}
+.palette__input{width:100%;border:0;background:transparent;color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);padding:var(--space-md);border-bottom:1px solid var(--color-rule);outline:none}
+.palette__list{list-style:none;margin:0;padding:var(--space-2xs)}
+.palette__list a{display:flex;justify-content:space-between;gap:var(--space-md);padding:.7rem var(--space-sm);border-radius:var(--radius-input);text-decoration:none;color:var(--color-ink-2);font-size:var(--text-sm)}
+.palette__list a:hover{background:var(--color-paper-3);color:var(--color-ink)}
+.palette__list span{font-family:var(--font-label);font-size:var(--text-xs);color:var(--color-muted)}
+
+.masthead{padding:9rem 0 var(--space-2xl)}
+.masthead .eyebrow{color:var(--color-accent)}
+.masthead h1{margin-top:var(--space-md);font-size:var(--text-display);color:var(--color-ink);line-height:1}
+.masthead h1 u{text-decoration:none;color:var(--color-accent);border-bottom:3px solid var(--color-accent);padding-bottom:.04em}
+.masthead__lede{margin-top:var(--space-lg);font-size:var(--text-lg);color:var(--color-ink-2);font-weight:400;max-width:54ch;line-height:var(--lh-snug)}
+.masthead__meta{margin-top:var(--space-lg);display:flex;flex-wrap:wrap;gap:var(--space-md);font-family:var(--font-label);font-size:var(--text-xs);letter-spacing:.04em;color:var(--color-muted)}
+.masthead__meta span b{color:var(--color-neutral);font-weight:400}
+.masthead__cta{margin-top:var(--space-lg);display:flex;gap:var(--space-2xs);flex-wrap:wrap}
+
+.block{padding-block:var(--space-xl);border-top:1px solid var(--color-rule)}
+.block__label{font-family:var(--font-label);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-accent);margin-bottom:var(--space-md)}
+.block h2{font-size:var(--text-display-s);color:var(--color-ink);margin-bottom:var(--space-md)}
+.prose{color:var(--color-ink-2);max-width:var(--measure);line-height:var(--lh-relaxed)}
+
+.xp{display:grid;gap:var(--space-lg)}
+.xp__item{display:grid;grid-template-columns:9rem 1fr;gap:var(--space-md)}
+@media (max-width:620px){.xp__item{grid-template-columns:1fr;gap:var(--space-2xs)}}
+.xp__when{font-family:var(--font-label);font-size:var(--text-sm);color:var(--color-muted);padding-top:.2rem}
+.xp__role{font-family:var(--font-display);font-size:var(--text-xl);color:var(--color-ink)}
+.xp__org{color:var(--color-accent);font-size:var(--text-sm);font-family:var(--font-body)}
+.xp__body{margin-top:var(--space-2xs);color:var(--color-neutral)}
+.xp__body ul{margin:var(--space-2xs) 0 0;padding-left:1.1em}
+.xp__body li{margin-top:var(--space-3xs)}
+
+.projlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md)}
+@media (max-width:620px){.projlist{grid-template-columns:1fr}}
+.projlist a{display:block;text-decoration:none;color:inherit}
+.projlist img{width:100%;aspect-ratio:16 / 10;object-fit:cover;border-radius:var(--radius-card);border:1px solid var(--color-rule)}
+.projlist h4{margin-top:var(--space-sm);font-family:var(--font-display);font-size:var(--text-xl);color:var(--color-ink)}
+.projlist p{color:var(--color-muted);font-size:var(--text-sm);margin-top:var(--space-3xs)}
+
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-lg)}
+@media (max-width:620px){.skills{grid-template-columns:1fr}}
+.skills h4{font-family:var(--font-body);font-weight:600;font-size:var(--text-sm);letter-spacing:0;color:var(--color-ink);text-transform:uppercase}
+.skills ul{list-style:none;margin:var(--space-sm) 0 0;padding:0;display:grid;gap:var(--space-3xs)}
+.skills li{color:var(--color-ink-2);font-size:var(--text-sm)}
+
+.edu__item{display:flex;justify-content:space-between;gap:var(--space-md);padding:var(--space-sm) 0;border-top:1px solid var(--color-rule);flex-wrap:wrap}
+.edu__item:first-child{border-top:0}
+.edu__deg{color:var(--color-ink);font-weight:500}
+.edu__org{color:var(--color-neutral);font-size:var(--text-sm)}
+.edu__yr{font-family:var(--font-label);font-size:var(--text-xs);color:var(--color-muted)}
+
+.footer{border-top:1px solid var(--color-rule);margin-top:var(--space-xl);padding-block:var(--space-2xl) var(--space-xl)}
+.footer__mast{font-family:var(--font-display);font-size:clamp(2.5rem,9vw,6rem);color:var(--color-ink);line-height:.95}
+.footer__row{margin-top:var(--space-lg);display:flex;justify-content:space-between;gap:var(--space-md);flex-wrap:wrap;align-items:center}
+.footer__row a{color:var(--color-ink-2);text-decoration:none;font-size:var(--text-sm);white-space:nowrap}
+.footer__row a:hover{color:var(--color-accent)}
+.footer__links{display:flex;gap:var(--space-md);flex-wrap:wrap}
+.footer__meta{font-family:var(--font-label);font-size:var(--text-xs);color:var(--color-muted)}
+</style>
+</head>
+<body>
+<div class="atmos" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Primary">
+  <button class="cmdk" id="cmdkBtn" aria-haspopup="dialog">Jump to <kbd>⌘K</kbd></button>
+  <a class="btn" href="#" target="_blank" rel="noopener" style="padding:.55rem 1.05rem">Download CV</a>
+</nav>
+
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Jump to section">
+  <div class="palette__panel">
+    <input class="palette__input" id="paletteInput" type="text" placeholder="Jump to a section…" aria-label="Search sections" />
+    <ul class="palette__list" id="paletteList">
+      <li><a href="#experience">Experience <span>↵</span></a></li>
+      <li><a href="#projects">Selected projects <span>↵</span></a></li>
+      <li><a href="#skills">Skills <span>↵</span></a></li>
+      <li><a href="#education">Education <span>↵</span></a></li>
+      <li><a href="#" target="_blank" rel="noopener">Download CV <span>↗</span></a></li>
+    </ul>
+  </div>
+</div>
+
+<main class="doc">
+  <header class="masthead">
+    <p class="eyebrow">Bengaluru, IN · Open to senior roles</p>
+    <h1>Aarav Mehta,<br />a product designer for <u>complex</u> tools.</h1>
+    <p class="masthead__lede">Eight years making dense, technical products feel calm and obvious. I work close to engineering, ship in small slices, and care about the empty states as much as the happy path.</p>
+    <div class="masthead__meta">
+      <span><b>Email</b> · aarav@example.com</span>
+      <span><b>Location</b> · Bengaluru, IN</span>
+      <span><b>Open to</b> · Remote / hybrid · Senior–Lead</span>
+    </div>
+    <div class="masthead__cta">
+      <a class="btn" href="#" target="_blank" rel="noopener">Download CV (PDF)</a>
+      <a class="btn btn--ghost" href="mailto:aarav@example.com">Get in touch</a>
+    </div>
+  </header>
+
+  <section class="block reveal">
+    <p class="block__label">Summary</p>
+    <p class="prose">I'm a senior product designer who likes the hard, unglamorous surfaces — settings, dashboards, admin tools, data tables — and making them feel effortless. I've led design for B2B SaaS at two startups, built and maintained a design system used by 30+ engineers, and shipped features end-to-end from research to QA. I think in flows, not screens, and I'd rather remove a step than decorate one.</p>
+  </section>
+
+  <section class="block reveal" id="experience">
+    <p class="block__label">Experience</p>
+    <h2>Where I've worked</h2>
+    <div class="xp">
+      <article class="xp__item">
+        <div class="xp__when">2022 — Now</div>
+        <div>
+          <h3 class="xp__role">Senior Product Designer</h3>
+          <p class="xp__org">Tildemark · Series B SaaS</p>
+          <div class="xp__body">
+            <p>Lead designer for the analytics product used by enterprise data teams.</p>
+            <ul>
+              <li>Redesigned the query builder, cutting time-to-first-chart from ~6 minutes to under 2.</li>
+              <li>Built the component library and design tokens now used across three products.</li>
+              <li>Ran a lightweight research cadence — five interviews a sprint — that shaped the roadmap.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article class="xp__item">
+        <div class="xp__when">2019 — 2022</div>
+        <div>
+          <h3 class="xp__role">Product Designer</h3>
+          <p class="xp__org">Provue · early-stage fintech</p>
+          <div class="xp__body">
+            <p>Second designer; owned onboarding and the core payments flow.</p>
+            <ul>
+              <li>Rebuilt onboarding into a guided flow that lifted activation meaningfully.</li>
+              <li>Established the first design system and Figma practices for the team.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article class="xp__item">
+        <div class="xp__when">2017 — 2019</div>
+        <div>
+          <h3 class="xp__role">UI / UX Designer</h3>
+          <p class="xp__org">Kettle Studio · agency</p>
+          <div class="xp__body">
+            <p>Client work across web and mobile for startups and nonprofits.</p>
+            <ul>
+              <li>Shipped 12+ client projects from brief to handoff.</li>
+              <li>Introduced a reusable component approach that sped up delivery.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block reveal" id="projects">
+    <p class="block__label">Selected projects</p>
+    <h2>Things I'm proud of</h2>
+    <div class="projlist">
+      <a href="#"><img src="https://picsum.photos/seed/query-builder/640/400" alt="Query builder redesign" onerror="this.style.opacity=0" /><h4>Query builder redesign</h4><p>Tildemark · 2024</p></a>
+      <a href="#"><img src="https://picsum.photos/seed/design-system/640/400" alt="Design system" onerror="this.style.opacity=0" /><h4>Halo design system</h4><p>Tildemark · 2023</p></a>
+      <a href="#"><img src="https://picsum.photos/seed/onboarding-flow/640/400" alt="Onboarding flow" onerror="this.style.opacity=0" /><h4>Onboarding rebuild</h4><p>Provue · 2021</p></a>
+      <a href="#"><img src="https://picsum.photos/seed/mobile-wallet/640/400" alt="Mobile wallet" onerror="this.style.opacity=0" /><h4>Mobile wallet concept</h4><p>Side project · 2022</p></a>
+    </div>
+  </section>
+
+  <section class="block reveal" id="skills">
+    <p class="block__label">Skills</p>
+    <h2>What I work with</h2>
+    <div class="skills">
+      <div><h4>Design</h4><ul><li>Interaction design</li><li>Design systems</li><li>Prototyping</li><li>Information architecture</li></ul></div>
+      <div><h4>Research</h4><ul><li>User interviews</li><li>Usability testing</li><li>Journey mapping</li><li>Surveys</li></ul></div>
+      <div><h4>Tools</h4><ul><li>Figma</li><li>Framer</li><li>Storybook</li><li>Light front-end (HTML/CSS)</li></ul></div>
+    </div>
+  </section>
+
+  <section class="block reveal" id="education">
+    <p class="block__label">Education &amp; credentials</p>
+    <h2>Background</h2>
+    <div class="edu">
+      <div class="edu__item"><div><div class="edu__deg">B.Des, Communication Design</div><div class="edu__org">National Institute of Design</div></div><div class="edu__yr">2013 — 2017</div></div>
+      <div class="edu__item"><div><div class="edu__deg">Interaction Design Certificate</div><div class="edu__org">Interaction Design Foundation</div></div><div class="edu__yr">2020</div></div>
+      <div class="edu__item"><div><div class="edu__deg">Accessibility for Designers</div><div class="edu__org">Deque University</div></div><div class="edu__yr">2023</div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="doc">
+    <p class="footer__mast">Let's talk.</p>
+    <div class="footer__row">
+      <div class="footer__links">
+        <a href="mailto:aarav@example.com">aarav@example.com</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://dribbble.com/" target="_blank" rel="noopener">Dribbble</a>
+      </div>
+      <p class="footer__meta">© 2026 Aarav Mehta</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const palette = document.getElementById('palette');
+  const input = document.getElementById('paletteInput');
+  const open = () => { palette.classList.add('open'); input.value = ''; filter(); input.focus(); };
+  const close = () => palette.classList.remove('open');
+  document.getElementById('cmdkBtn').addEventListener('click', open);
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette.classList.contains('open') ? close() : open(); }
+    if (e.key === 'Escape') close();
+  });
+  palette.addEventListener('click', (e) => { if (e.target === palette) close(); });
+  const items = [...document.querySelectorAll('#paletteList li')];
+  function filter() { const q = input.value.toLowerCase(); items.forEach(li => { li.style.display = li.textContent.toLowerCase().includes(q) ? '' : 'none'; }); }
+  input.addEventListener('input', filter);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const first = items.find(li => li.style.display !== 'none'); if (first) first.querySelector('a').click(); } });
+  document.querySelectorAll('#paletteList a[href^="#"]').forEach(a => a.addEventListener('click', close));
+</script>
+</body>
+</html>
