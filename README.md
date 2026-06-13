@@ -1,6 +1,8 @@
-# AI Marketer — an AI Native Growth Consultant for Claude Code
+# AI Marketer — an Openanalyst AI Native Growth Consultant
 
-**A Claude Code plugin that owns growth end-to-end:** strategy → research → creative → content → channels → design → publishing → measurement. It fuses three engines and connects to *your* live tools through a **Handle MCP**, so it doesn't just draft — it ships.
+**A portable, cross-harness plugin that owns growth end-to-end:** strategy → research → creative → content → channels → design → publishing → measurement. It fuses three engines and connects to *your* live tools through a **Handle MCP**, so it doesn't just draft — it ships.
+
+Built by **Openanalyst** on the open **`SKILL.md` (openskills)** structure, so it runs in **any harness that accepts open skills** — Claude Code, Codex, OpenCode, Cursor, and others — not just one vendor's tool.
 
 > **Proprietary software, solely and entirely owned by [10x.in](https://10x.in).**
 > All rights reserved. This is **not** open source. No reproduction, resale,
@@ -71,12 +73,14 @@ The agent never assumes a tool exists. It enumerates exactly what *your* handle 
 
 ---
 
-## Install (Claude Code plugin)
+## Install — works across harnesses
 
 > Installation and use are permitted **only** under a written agreement with
 > 10x.in. The steps below are for authorized users.
 
-From this directory:
+Everything here is built on the open **`SKILL.md` (openskills)** structure — portable, plain-text skills with YAML frontmatter, plus agents and slash commands. Any harness that understands open skills can load it. Pick your harness:
+
+**Claude Code** (first-class plugin path) — from this directory:
 
 ```bash
 # 1. Add this folder as a plugin marketplace
@@ -86,7 +90,15 @@ From this directory:
 /plugin install ai-marketer@openanalyst
 ```
 
-That's it — **no local backend to stand up.** No Docker, no database, no extra installs. The plugin is the intelligence layer; your live data and tools come from the Handle MCP (next section). Research uses Claude's built-in web tools; visuals are rendered as Mermaid diagrams.
+**Codex / OpenCode / Cursor / other openskills-compatible harnesses** — point your harness at the skill directories; no Claude-specific machinery is required:
+
+- Skills: `.claude/skills/` (everything) and `skills/openanalyst/` (the design skill, kept at root for standalone packaging)
+- Agents: `.claude/agents/` · Commands: `.claude/commands/`
+- Manifest: `.claude-plugin/plugin.json` (declares `harnesses: ["claude-code", "cursor", "codex"]`)
+
+The `SKILL.md` files are self-contained, so the design engine, the marketing skills, and the teammate skills work the same way regardless of which assistant loads them.
+
+That's it — **no local backend to stand up.** No Docker, no database, no extra installs. The plugin is the intelligence layer; your live data and tools come from the Handle MCP (next section). Research uses your assistant's built-in web tools; visuals are rendered as Mermaid diagrams.
 
 ---
 
