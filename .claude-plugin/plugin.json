@@ -3,12 +3,12 @@
   "description": "End-to-end AI Native Growth Consultant for Claude Code. Bundles the 10x autonomous marketing agency (orchestrator + 40+ specialist & platform agents, campaign templates, research, visualizer), the Openanalyst anti-AI-slop design skill (landing pages, audits, redesigns), and the Vibe teammate set (PM, data, ML, engineering, writing). Connects to your Handle MCP for end-to-end publishing and deployment.",
   "version": "1.0.0",
   "author": {
-    "name": "Openanalyst",
-    "email": "tools@openanalyst.com",
-    "url": "https://useopenanalyst.com"
+    "name": "10x.in",
+    "email": "info@10x.in",
+    "url": "https://10x.in"
   },
-  "homepage": "https://useopenanalyst.com",
-  "license": "MIT",
+  "homepage": "https://10x.in",
+  "license": "UNLICENSED",
   "keywords": [
     "marketing",
     "growth",

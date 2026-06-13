@@ -2,7 +2,33 @@
 
 **A Claude Code plugin that owns growth end-to-end:** strategy → research → creative → content → channels → design → publishing → measurement. It fuses three engines and connects to *your* live tools through a **Handle MCP**, so it doesn't just draft — it ships.
 
-An Openanalyst project. MIT licensed.
+> **Proprietary software, solely and entirely owned by [10x.in](https://10x.in).**
+> All rights reserved. This is **not** open source. No reproduction, resale,
+> redistribution, rebranding, or use is permitted without 10x.in's prior written
+> consent. See [Ownership & Usage Policy](#-ownership--usage-policy),
+> [`POLICY.md`](POLICY.md), and [`LICENSE`](LICENSE).
+
+---
+
+## ⚖️ Ownership & Usage Policy
+
+**This software is the sole proprietorship of 10x.in.** It is owned **solely and
+entirely by 10x.in**. Access to this repository grants **no ownership and no
+license**. Without a separate written agreement signed by 10x.in, **no other
+user or entity may**:
+
+- ❌ **Reproduce** it — copy, clone, mirror, or store it.
+- ❌ **Resell** it — sell, license, sublicense, rent, or monetize it or any derivative.
+- ❌ **Redistribute** it — share, publish, or hand it to any third party.
+- ❌ **Rebrand** it — use the **10x / 10x.in / AI Marketer / Openanalyst** name, brand, mark, or logo, or pass it off as their own work.
+- ❌ **Modify or fork** it — adapt, translate, or build derivatives.
+- ❌ **Reverse engineer** it.
+- ❌ **Use** it — run, deploy, or operate it for any purpose.
+
+**Every right is reserved to 10x.in. Anything not expressly permitted in writing
+by 10x.in is prohibited.** Unauthorized use may result in civil and criminal
+liability. Full terms in [`LICENSE`](LICENSE) and [`POLICY.md`](POLICY.md).
+Licensing inquiries: **info@10x.in**.
 
 ---
 
@@ -19,7 +45,36 @@ The **`ai-marketer`** skill is the front door. It connects your Handle MCP, disc
 
 ---
 
+## How it works
+
+```
+You describe an outcome
+        │
+        ▼
+┌──────────────────────┐     STEP 0  connect Handle MCP (URL + PATv1 → .mcp.json)
+│   ai-marketer skill  │     STEP 1  discover & classify handle tools
+│     (front door)     │     STEP 2  ensure agency configured (user-preferences.json)
+└──────────┬───────────┘     STEP 3  route to the right engine + close the loop live
+           │
+   ┌───────┼─────────────────────────────┐
+   ▼       ▼                             ▼
+Marketing  Openanalyst              Vibe teammate
+ agency      design                (pm / data / ml /
+(40+ agents) (landing pages,        dev / write / analyse)
+             audits, redesigns)
+   │           │                         │
+   └───────────┴───── Handle MCP ────────┘
+              (publish · deploy · read · notify — live)
+```
+
+The agent never assumes a tool exists. It enumerates exactly what *your* handle exposes and maps it to live capabilities (publish / deploy / read / notify). Deliverables land in `output/`; live actions go through the `handle` MCP; the agent always tells you what was **produced** versus what went **live**.
+
+---
+
 ## Install (Claude Code plugin)
+
+> Installation and use are permitted **only** under a written agreement with
+> 10x.in. The steps below are for authorized users.
 
 From this directory:
 
@@ -87,8 +142,6 @@ A typical end-to-end run:
 
 Or reach for a single engine directly: `/campaign`, `/seo`, `/content`, `/social`, `/ads`, `/funnel`, `/brand`, `/research`, `/strategy` (marketing); `/pm`, `/data`, `/dev`, `/ml`, `/write`, `/analyse` (teammate); or ask the agent for a UI to trigger **Openanalyst**. Run `/setup` once to configure business type, focus areas, database, and tracking.
 
-Deliverables land in `output/`. Live actions go through the `handle` MCP. The agent always tells you what was produced versus what went live.
-
 ---
 
 ## The Openanalyst design engine
@@ -117,11 +170,17 @@ skills/openanalyst/     the Openanalyst design skill (SKILL.md + references)
 scripts/                connect-handle + lightweight teammate helpers
 knowledge/ resources/   marketing intelligence (templates, tactics, brand kit) + file fallback
 site/ docs/             Openanalyst demo site and design docs
+LICENSE  POLICY.md      proprietary license + ownership/usage policy (10x.in)
 .mcp.json               your Handle MCP connection (git-ignored — holds your PAT)
 ```
 
 ---
 
-## Licence
+## License & ownership
 
-MIT. Use it, fork it, ship it.
+**Proprietary. © 2026 10x.in. All rights reserved.** Solely and entirely owned
+by 10x.in as its sole proprietorship. Not open source — no reproduction, resale,
+redistribution, rebranding, modification, or use without 10x.in's prior written
+consent. See [`LICENSE`](LICENSE) and [`POLICY.md`](POLICY.md).
+
+Licensing & partnership inquiries: **info@10x.in**

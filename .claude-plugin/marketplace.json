@@ -1,9 +1,9 @@
 {
   "name": "openanalyst",
   "owner": {
-    "name": "Openanalyst",
-    "email": "tools@openanalyst.com",
-    "url": "https://useopenanalyst.com"
+    "name": "10x.in",
+    "email": "info@10x.in",
+    "url": "https://10x.in"
   },
   "description": "Openanalyst marketplace — the AI Native Growth Consultant plugin: an end-to-end AI Marketer that fuses an autonomous marketing agency, the Openanalyst design skill, and a product/data/ML teammate set, wired to your Handle MCP.",
   "plugins": [
@@ -13,10 +13,10 @@
       "description": "End-to-end AI Native Growth Consultant — autonomous marketing agency + Openanalyst design + Vibe teammate set + Handle MCP integration.",
       "version": "1.0.0",
       "author": {
-        "name": "Openanalyst"
+        "name": "10x.in"
       },
-      "homepage": "https://useopenanalyst.com",
-      "license": "MIT",
+      "homepage": "https://10x.in",
+      "license": "UNLICENSED",
       "keywords": ["marketing", "growth", "design", "mcp", "openanalyst"],
       "category": "productivity"
     }

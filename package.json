@@ -17,11 +17,13 @@
     "openanalyst",
     "10x"
   ],
-  "license": "MIT",
+  "license": "UNLICENSED",
+  "private": true,
   "type": "module",
   "author": {
-    "name": "Openanalyst",
-    "url": "https://useopenanalyst.com"
+    "name": "10x.in",
+    "email": "info@10x.in",
+    "url": "https://10x.in"
   },
   "files": [
     "skills",
